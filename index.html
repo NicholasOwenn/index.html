@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Wilbert Lieandy 🎉</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+    }
+
+    .container{
+      text-align:center;
+      padding:40px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      width:90%;
+      max-width:700px;
+      animation: fadeIn 2s ease;
+    }
+
+    h1{
+      font-size:3rem;
+      margin-bottom:20px;
+      animation: bounce 2s infinite;
+    }
+
+    p{
+      font-size:1.2rem;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:40px;
+      background:white;
+      color:#ff4f81;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#ffe4ec;
+    }
+
+    .message{
+      margin-top:25px;
+      font-size:1.3rem;
+      display:none;
+      animation: fadeIn 1s ease;
+    }
+
+    .balloon{
+      position:absolute;
+      bottom:-150px;
+      width:80px;
+      animation: floatUp linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) rotate(0deg);
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    canvas{
+      position:fixed;
+      top:0;
+      left:0;
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1>🎂 Happy Birthday Wilbert Lieandy 🎂</h1>
+
+  <p>
+    Wishing you endless happiness, success, laughter, and unforgettable memories today and always.  
+    May your future shine brighter than ever and may every dream you have come true ✨
+  </p>
+
+  <button class="btn" onclick="showMessage()">
+    Click for a Special Wish 🎁
+  </button>
+
+  <div class="message" id="specialMessage">
+    🌟 Wilbert, may your life be filled with joy, good health, amazing friendships, and beautiful opportunities.  
+    Keep smiling, keep growing, and never stop believing in yourself.  
+    You deserve all the happiness in the world! 🎉❤️
+  </div>
+</div>
+
+<script>
+  function showMessage(){
+    document.getElementById("specialMessage").style.display = "block";
+    launchConfetti();
+  }
+
+  // Balloon Generator
+  for(let i = 0; i < 15; i++){
+    const balloon = document.createElement("img");
+    balloon.src = "https://cdn-icons-png.flaticon.com/512/3468/3468373.png";
+    balloon.classList.add("balloon");
+
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animationDuration = (6 + Math.random() * 5) + "s";
+    balloon.style.width = (50 + Math.random() * 40) + "px";
+
+    document.body.appendChild(balloon);
+  }
+
+  // Confetti
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let confettis = [];
+
+  function Confetti(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height - canvas.height;
+    this.size = Math.random() * 8 + 2;
+    this.speed = Math.random() * 3 + 2;
+    this.color = `hsl(${Math.random()*360},100%,70%)`;
+  }
+
+  function launchConfetti(){
+    for(let i=0; i<200; i++){
+      confettis.push(new Confetti());
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    confettis.forEach((c,index)=>{
+      c.y += c.speed;
+
+      ctx.fillStyle = c.color;
+      ctx.fillRect(c.x,c.y,c.size,c.size);
+
+      if(c.y > canvas.height){
+        confettis.splice(index,1);
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  window.addEventListener('resize', ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
